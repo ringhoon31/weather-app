@@ -1,26 +1,28 @@
 
+import img0 from '../assets/img0.jpg'  /*맑음*/
 import img1 from '../assets/img1.jpg'  /*뇌우*/
 import img2 from '../assets/img2.png' /*이슬비*/ 
 import img3 from '../assets/img3.gif' /*비*/
 import img4 from '../assets/img4.gif' /*눈*/
 import img5 from '../assets/img5.png' /*안개,먼지*/
-import img6 from '../assets/img6.png'  /*구름*/
+import img6 from '../assets/img6.jpg'  /*구름*/
+
 const bgImage=(img)=>`url(${img}) center/cover no-repeat`
 
 export const getColorByWeatherId=(weatherId)=>{
    if (weatherId==800)
-    return bgImage(img1)
+    return bgImage(img0)
    const group = Math.floor(weatherId /100)
    
-   switch(group) {
-    case 2:return bgImage(img2)
-    case 3:return bgImage(img3)
-    case 5:return bgImage(img4)
-    case 6:return bgImage(img5)
-    case 7:return bgImage(img6)
-    case 8:return bgImage(img1)
-    default :return bgImage(img1)
-}
+  switch (group) {
+    case 2: return bgImage(img1) // 2xx: 뇌우
+    case 3: return bgImage(img2) // 3xx: 이슬비
+    case 5: return bgImage(img3) // 5xx: 비
+    case 6: return bgImage(img4) // 6xx: 눈
+    case 7: return bgImage(img5) // 7xx: 안개, 먼지
+    case 8: return bgImage(img6) // 801~804: 구름
+    default: return bgImage(img0) // 
+  }
 }
 
 
