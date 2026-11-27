@@ -1,6 +1,6 @@
 import React from 'react'
 import './WeatherCard.css'
-import { getOutfit } from '../utils/outfit'
+import { getDrinkByTemp } from '../utils/drink'
 const WeatherCard = ({ weather }) => {
 
   if (!weather) return null
@@ -19,9 +19,9 @@ const WeatherCard = ({ weather }) => {
       </div>
       <p className="temp">{Math.round(temp)}°</p>
       <p className="desc">{description}</p>
-      <p className="outfit">오늘 나갈 때
+      <p className="drink">오늘의 추천 음료 :
 {/* feels_like */}
-{getOutfit(Math.round(temp))}
+{getDrinkByTemp(Math.round(temp))}
 
       </p>
       <div className="meta">
